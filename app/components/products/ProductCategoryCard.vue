@@ -4,7 +4,7 @@ import ProductCategoryImage from '~/components/products/ProductCategoryImage.vue
 type ProductCategory = {
   id: unknown
   title: unknown
-  details?: unknown[]
+  shortDescription: unknown
 }
 
 const props = defineProps<{
@@ -18,20 +18,15 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const { resolveMessage, resolveMessageArray } = useI18nResolved()
+const { resolveMessage } = useI18nResolved()
 
 const title = computed(() => resolveMessage(props.category.title))
-const detailsId = useId()
-const details = computed(() => resolveMessageArray(props.category.details))
+const descriptionId = useId()
 </script>
 
 <template>
-  <button
-    type="button"
-    class="group flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:border-cyan-200 hover:shadow-lg hover:shadow-slate-900/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700"
-    :aria-label="t('products.gallery.openGalleryFor', { title })"
-    :aria-describedby="details.length ? detailsId : undefined"
-    @click="emit('openGallery', index)"
+  <article
+    class="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-cyan-200 hover:shadow-lg hover:shadow-slate-900/8"
   >
     <ProductCategoryImage
       :category-id="resolveMessage(category.id)"
@@ -43,22 +38,21 @@ const details = computed(() => resolveMessageArray(props.category.details))
         {{ title }}
       </h2>
 
-      <ul
-        v-if="details.length"
-        :id="detailsId"
-        class="mt-4 flex min-w-0 flex-wrap items-start gap-2"
+      <p
+        :id="descriptionId"
+        class="mt-3 text-sm leading-6 text-slate-600"
       >
-        <li
-          v-for="detail in details"
-          :key="detail"
-          class="max-w-full wrap-anywhere rounded-full border bg-stone-50 px-3 py-1 text-[0.8125rem] leading-5 text-cyan-900"
-        >
-          {{ detail }}
-        </li>
-      </ul>
+        {{ resolveMessage(category.shortDescription) }}
+      </p>
 
       <div class="mt-auto pt-6">
-        <span class="inline-flex items-center gap-2 rounded-full bg-cyan-100 px-4 py-2 text-sm font-semibold text-cyan-900 transition group-hover:bg-cyan-100">
+        <button
+          type="button"
+          class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-cyan-100 px-4 py-2 text-sm font-semibold text-cyan-900 after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700"
+          :aria-label="t('products.gallery.openGalleryFor', { title })"
+          :aria-describedby="descriptionId"
+          @click="emit('openGallery', index)"
+        >
           <UIcon
             name="i-lucide-images"
             class="size-4"
@@ -70,8 +64,8 @@ const details = computed(() => resolveMessageArray(props.category.details))
           >
             {{ t('products.gallery.imageCount', { count: galleryCount }) }}
           </span>
-        </span>
+        </button>
       </div>
     </div>
-  </button>
+  </article>
 </template>

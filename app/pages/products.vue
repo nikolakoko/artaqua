@@ -14,7 +14,7 @@ useHead({
 type ProductCategory = {
   id: unknown
   title: unknown
-  details?: unknown[]
+  shortDescription: unknown
 }
 
 const { t, tm } = useI18n()
@@ -66,7 +66,9 @@ const getCategoryImages = (category: ProductCategory) => getProductGalleryImages
         <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           <ProductCategoryCard
             v-for="(category, index) in categories"
+            :id="getCategoryId(category)"
             :key="getCategoryId(category)"
+            class="scroll-mt-28"
             :category="category"
             :index="index"
             :gallery-count="getCategoryImages(category).length"
