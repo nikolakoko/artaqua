@@ -5,6 +5,7 @@ import { getProductGalleryImages } from '~/data/productGalleries'
 const props = defineProps<{
   categoryId: string
   alt: string
+  preview?: boolean
 }>()
 
 const { t } = useI18n()
@@ -18,13 +19,20 @@ watch(imageSrc, () => {
 </script>
 
 <template>
-  <div class="relative aspect-4/3 overflow-hidden bg-[linear-gradient(135deg,#f8fafc_0%,#ecfeff_52%,#f7f5f1_100%)]">
+  <div
+    class="relative overflow-hidden bg-[linear-gradient(135deg,#f8fafc_0%,#ecfeff_52%,#f7f5f1_100%)]"
+    :class="preview ? 'size-full' : 'aspect-4/3'"
+  >
     <img
       v-if="imageSrc && !imageFailed"
       :src="imageSrc"
       :alt="alt"
-      class="absolute inset-0 size-full transition duration-300 group-hover:scale-[1.03]"
-      :class="cover?.fullBleed ? 'object-cover' : 'object-contain p-5'"
+      class="absolute inset-0 size-full"
+      :class="[
+        !preview && 'motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]',
+        cover?.fullBleed ? 'object-cover' : 'object-contain',
+        !cover?.fullBleed && (preview ? 'px-3 py-7 md:py-8' : 'p-5')
+      ]"
       @error="imageFailed = true"
     >
     <div

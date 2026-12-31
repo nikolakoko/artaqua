@@ -108,8 +108,8 @@
     "title": "Products",
     "intro": "Our range covers six main categories: bathtubs, shower enclosures, sanitary ware, bathroom furniture, faucets, and accessories. Below is just a selection of what we offer.",
     "ctaEyebrow": "Showroom visit",
-    "ctaTitle": "Choose bathroom equipment with expert guidance",
-    "ctaDescription": "For the right selection, technical details and available solutions, contact the ArtAqua showroom.",
+    "ctaTitle": "Make the best choice with our expert guidance",
+    "ctaDescription": "Contact the ArtAqua showroom for help choosing the right products, technical details and available options.",
     "ctaAction": "Contact us",
     "modal": {
       "eyebrow": "Category",
@@ -134,7 +134,7 @@
         "title": "Bath tubs, shower trays and hydromassage systems",
         "shortDescription": "Acrylic bathtubs and shower trays with options for hydro and aero massage systems, LED lighting and digital displays.",
         "details": [
-          "Sanitary acrylic",
+          "Acrylic",
           "Hydro and aero massage systems",
           "LED lighting and digital displays"
         ]
@@ -455,7 +455,7 @@
     }
   },
   "footer": {
-    "tagline": "A modern bathroom showroom for sanitary equipment and professional solutions for your home.",
+    "tagline": "A modern showroom offering bathroom equipment and professional solutions for your bathroom.",
     "quickLinks": "Quick links",
     "location": "Location",
     "workingTime": "Working hours",

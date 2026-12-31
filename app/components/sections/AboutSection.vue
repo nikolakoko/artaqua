@@ -22,7 +22,7 @@ watch(imageSrc, () => {
           v-if="showImage"
           :src="t('home.about.image')"
           :alt="t('home.about.imageAlt')"
-          class="aspect-4/3 w-full object-contain"
+          class="mx-auto aspect-4/3 w-[90%] object-contain"
           @error="imageFailed = true"
         >
         <div

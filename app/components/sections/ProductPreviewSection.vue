@@ -6,7 +6,15 @@ import SectionTitle from '~/components/ui/SectionTitle.vue'
 type ProductCategory = {
   id: unknown
   title: unknown
-  shortDescription: unknown
+}
+
+const placement: Record<string, string> = {
+  'bath-shower-trays-hydromassage': 'col-span-2 md:col-span-5 md:row-span-2',
+  'shower-enclosures': 'md:col-span-3 md:row-span-2',
+  'sanitary-ware': 'md:col-span-3 md:col-start-6 md:row-start-3',
+  'bathroom-furniture': 'col-span-2 md:col-span-4 md:col-start-9 md:row-span-2 md:row-start-2',
+  'taps-showers': 'md:col-span-5 md:col-start-1 md:row-start-3',
+  'accessories': 'md:col-span-4 md:col-start-9 md:row-start-1'
 }
 
 const { t, tm } = useI18n()
@@ -15,8 +23,7 @@ const localePath = useLocalePath()
 
 const categories = computed(() => (tm('products.categories') as ProductCategory[]).map(category => ({
   id: resolveMessage(category.id),
-  title: resolveMessage(category.title),
-  shortDescription: resolveMessage(category.shortDescription)
+  title: resolveMessage(category.title)
 })))
 </script>
 
@@ -37,26 +44,35 @@ const categories = computed(() => (tm('products.categories') as ProductCategory[
         </BaseButton>
       </div>
 
-      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <article
+      <div class="mt-8 grid auto-rows-[clamp(10.5rem,52vw,20rem)] grid-cols-2 gap-2.5 md:auto-rows-[clamp(8.5rem,16vw,12.5rem)] md:grid-cols-12 md:gap-4">
+        <div
           v-for="category in categories"
           :key="category.id"
-          class="group overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/8"
+          class="group min-w-0 overflow-hidden rounded-lg"
+          :class="placement[category.id]"
         >
-          <ProductCategoryImage
-            :category-id="category.id"
-            :alt="category.title"
-          />
-          <div class="p-5">
-            <h3 class="text-lg font-semibold text-slate-900">
-              {{ category.title }}
-            </h3>
-            <p class="mt-3 text-sm leading-6 text-slate-600">
-              {{ category.shortDescription }}
-            </p>
+          <div class="relative size-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]">
+            <ProductCategoryImage
+              :category-id="category.id"
+              :alt="category.title"
+              preview
+            />
+            <span
+              v-if="category.id === 'taps-showers'"
+              class="tap-finishes absolute inset-0 hidden md:block"
+              aria-hidden="true"
+            />
           </div>
-        </article>
+        </div>
       </div>
     </div>
   </section>
 </template>
+
+<style scoped>
+.tap-finishes {
+  background:
+    url('/images/products/taps-showers/baterija-za-mijalnik-crna.png') left center / 54% auto no-repeat,
+    url('/images/products/taps-showers/baterija-za-mijalnik-zlatna.png') right center / 54% auto no-repeat;
+}
+</style>
